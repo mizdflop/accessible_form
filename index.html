@@ -13,8 +13,8 @@
   <div class="grid-container">
 
     <div class="margin-bottom-2">
-      <h1 class="usa-prose-h1 text-primary-dark font-sans-2xl text-bold margin-bottom-0">Accessible Parking Renewal</h1>
-      <p class="usa-prose font-sans-sm text-base margin-top-1">City of Boston — Transportation Department</p>
+      <h1 class="font-sans-2xl text-primary-dark text-bold margin-bottom-0">Accessible Parking Renewal</h1>
+      <p class="font-sans-sm text-base margin-top-1">City of Boston — Transportation Department</p>
     </div>
 
     <!-- ===== STEP INDICATOR ===== -->
@@ -64,7 +64,7 @@
               <span class="text-primary">1.</span>&nbsp; APPLICANT INFORMATION
             </h2>
           </div>
-          <div class="usa-card__body padding-3">
+          <div class="usa-card__body usa-form maxw-none padding-3">
 
             <div class="usa-form-group">
               <label class="usa-label font-sans-xs text-bold" for="first-name">First Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
@@ -134,7 +134,7 @@
 
             <div class="usa-form-group">
               <label class="usa-label font-sans-xs text-bold" for="age">Age</label>
-              <input class="usa-input" id="age" name="age" type="text" readonly aria-label="Age calculated from date of birth" />
+              <input class="usa-input usa-input--disabled" id="age" name="age" type="text" readonly aria-label="Age calculated from date of birth" aria-live="polite" />
             </div>
 
             <div class="usa-form-group">
@@ -173,7 +173,7 @@
             </fieldset>
 
             <!-- Conditional: describe frequency -->
-            <div id="freq-description-wrap" class="display-none margin-top-2">
+            <div id="freq-description-wrap" class="usa-form-group display-none margin-top-2">
               <label class="usa-label font-sans-xs text-bold" for="freq-description">Describe where you go on a daily / weekly basis <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
               <div class="usa-hint margin-bottom-05">If you selected "Other," please explain your frequency.</div>
               <textarea class="usa-textarea" id="freq-description" name="freq-description" placeholder="e.g. I go to dialysis three times a week..."></textarea>
@@ -192,10 +192,10 @@
         <div class="usa-card__container border-1px border-base-light radius-md">
           <div class="usa-card__header bg-primary text-white padding-2">
             <h2 id="section2-heading" class="usa-card__heading font-sans-lg text-white text-bold margin-0 text-uppercase">
-              PRIMARY DRIVER INFORMATION
+              <span class="text-white">2.</span>&nbsp; PRIMARY DRIVER INFORMATION
             </h2>
           </div>
-          <div class="usa-card__body padding-3">
+          <div class="usa-card__body usa-form maxw-none padding-3">
 
             <div class="usa-form-group">
               <label class="usa-label font-sans-xs text-bold" for="driver-first-name">Primary Driver First Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
@@ -409,26 +409,26 @@
         <div class="usa-card__container border-1px border-base-light radius-md">
           <div class="usa-card__header border-bottom-1px border-base-light padding-2">
             <h2 id="section3-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
-              <span class="text-primary">2.</span>&nbsp; REQUIRED DOCUMENTS
+              <span class="text-primary">3.</span>&nbsp; REQUIRED DOCUMENTS
             </h2>
           </div>
-          <div class="usa-card__body padding-3">
+          <div class="usa-card__body usa-form maxw-none padding-3">
 
-            <div class="usa-alert usa-alert--warning usa-alert--slim margin-bottom-3" role="alert">
+            <div class="usa-alert usa-alert--warning usa-alert--slim margin-bottom-3" role="note">
               <div class="usa-alert__body">
                 <p class="usa-alert__text"><strong>REQUIRED:</strong> Upload all documents before submitting. Accepted formats: PDF, JPG, PNG.</p>
               </div>
             </div>
 
             <!-- Vehicle Registration -->
-            <div class="margin-bottom-4">
+            <div class="usa-form-group">
               <label class="usa-label font-sans-xs text-bold" for="vehicle-registration">Vehicle Registration <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
               <div class="usa-hint margin-bottom-1">Registered at applicant's address. PDF, JPG, or PNG.</div>
-              <input class="usa-file-input" id="vehicle-registration" name="vehicle-registration" type="file" accept=".pdf,.jpg,.jpeg,.png" required aria-describedby="vehicle-registration-hint" />
+              <input class="usa-file-input" id="vehicle-registration" name="vehicle-registration" type="file" accept=".pdf,.jpg,.jpeg,.png" required />
             </div>
 
             <!-- MA Driver's License -->
-            <div class="margin-bottom-2">
+            <div class="usa-form-group">
               <label class="usa-label font-sans-xs text-bold" for="drivers-license-doc">MA Driver's License <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
               <div class="usa-hint margin-bottom-1">Showing photo and expiration date. PDF, JPG, or PNG.</div>
               <input class="usa-file-input" id="drivers-license-doc" name="drivers-license-doc" type="file" accept=".pdf,.jpg,.jpeg,.png" required />
@@ -448,19 +448,19 @@
         <div class="usa-card__container border-1px border-base-light radius-md">
           <div class="usa-card__header border-bottom-1px border-base-light padding-2">
             <h2 id="section4-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
-              <span class="text-primary">3.</span>&nbsp; VEHICLE INFORMATION
+              <span class="text-primary">4.</span>&nbsp; VEHICLE INFORMATION
             </h2>
           </div>
-          <div class="usa-card__body padding-3">
+          <div class="usa-card__body usa-form maxw-none padding-3">
 
-            <div class="usa-alert usa-alert--error usa-alert--slim margin-bottom-3" role="alert">
+            <div class="usa-alert usa-alert--error usa-alert--slim margin-bottom-3" role="note">
               <div class="usa-alert__body">
                 <p class="usa-alert__text"><strong>IMPORTANT:</strong> Vehicle must be registered and located at the applicant's address.</p>
               </div>
             </div>
 
             <!-- Placard or plate -->
-            <fieldset class="usa-fieldset margin-top-2 border-0 padding-0">
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
               <legend class="usa-legend font-sans-xs text-bold">Do you have a MA-RMV Disabled Placard OR Disability Plate? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
               <div class="display-flex flex-wrap gap-1 margin-top-1">
                 <div>
@@ -529,7 +529,7 @@
             </fieldset>
 
             <!-- Conditional: describe modifications -->
-            <div id="adaptive-description-wrap" class="display-none margin-top-2">
+            <div id="adaptive-description-wrap" class="usa-form-group display-none margin-top-2">
               <label class="usa-label font-sans-xs text-bold" for="adaptive-description">Describe the modifications <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
               <textarea class="usa-textarea" id="adaptive-description" name="adaptive-description" rows="4"></textarea>
             </div>
@@ -548,10 +548,10 @@
         <div class="usa-card__container border-1px border-base-light radius-md">
           <div class="usa-card__header border-bottom-1px border-base-light padding-2">
             <h2 id="section5-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
-              <span class="text-primary">4.</span>&nbsp; PROPERTY INFORMATION
+              <span class="text-primary">5.</span>&nbsp; PROPERTY INFORMATION
             </h2>
           </div>
-          <div class="usa-card__body padding-3">
+          <div class="usa-card__body usa-form maxw-none padding-3">
 
             <fieldset class="usa-fieldset border-0 padding-0">
               <legend class="usa-legend font-sans-xs text-bold">Do you own the property? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
@@ -747,10 +747,10 @@
         <div class="usa-card__container border-1px border-base-light radius-md">
           <div class="usa-card__header border-bottom-1px border-base-light padding-2">
             <h2 id="section6-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
-              <span class="text-primary">5.</span>&nbsp; DISABILITY INFORMATION
+              <span class="text-primary">6.</span>&nbsp; DISABILITY INFORMATION
             </h2>
           </div>
-          <div class="usa-card__body padding-3">
+          <div class="usa-card__body usa-form maxw-none padding-3">
 
             <fieldset class="usa-fieldset border-0 padding-0">
               <legend class="usa-legend font-sans-xs text-bold margin-bottom-1">Medical diagnosis: check all that apply <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
@@ -766,37 +766,37 @@
               <div class="display-flex flex-wrap gap-1 margin-top-1">
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-ddd" type="checkbox" name="diagnosis" value="Degenerative Disc Disease" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-ddd" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Degenerative Disc Disease" />
                     <label class="usa-checkbox__label" for="dx-ddd">Degenerative Disc Disease</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-neuropathy" type="checkbox" name="diagnosis" value="Neuropathy" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-neuropathy" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Neuropathy" />
                     <label class="usa-checkbox__label" for="dx-neuropathy">Neuropathy</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-stenosis" type="checkbox" name="diagnosis" value="Spinal Stenosis" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-stenosis" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Spinal Stenosis" />
                     <label class="usa-checkbox__label" for="dx-stenosis">Spinal Stenosis</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-sciatica" type="checkbox" name="diagnosis" value="Sciatica" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-sciatica" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Sciatica" />
                     <label class="usa-checkbox__label" for="dx-sciatica">Sciatica</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-fibromyalgia" type="checkbox" name="diagnosis" value="Fibromyalgia" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-fibromyalgia" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Fibromyalgia" />
                     <label class="usa-checkbox__label" for="dx-fibromyalgia">Fibromyalgia</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-ms" type="checkbox" name="diagnosis" value="MS" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-ms" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="MS" />
                     <label class="usa-checkbox__label" for="dx-ms">MS</label>
                   </div>
                 </div>
@@ -807,43 +807,43 @@
               <div class="display-flex flex-wrap gap-1 margin-top-1">
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-arthritis" type="checkbox" name="diagnosis" value="Arthritis" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-arthritis" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Arthritis" />
                     <label class="usa-checkbox__label" for="dx-arthritis">Arthritis</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-amputee" type="checkbox" name="diagnosis" value="Amputee" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-amputee" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Amputee" />
                     <label class="usa-checkbox__label" for="dx-amputee">Amputee</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-joint-replacement" type="checkbox" name="diagnosis" value="Joint Replacement" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-joint-replacement" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Joint Replacement" />
                     <label class="usa-checkbox__label" for="dx-joint-replacement">Joint Replacement</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-paraplegia" type="checkbox" name="diagnosis" value="Paraplegia" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-paraplegia" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Paraplegia" />
                     <label class="usa-checkbox__label" for="dx-paraplegia">Paraplegia</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-quadriplegia" type="checkbox" name="diagnosis" value="Quadriplegia" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-quadriplegia" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Quadriplegia" />
                     <label class="usa-checkbox__label" for="dx-quadriplegia">Quadriplegia</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-gait" type="checkbox" name="diagnosis" value="Gait &amp; Balance Disorders" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-gait" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Gait &amp; Balance Disorders" />
                     <label class="usa-checkbox__label" for="dx-gait">Gait &amp; Balance Disorders</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-cp" type="checkbox" name="diagnosis" value="Cerebral Palsy" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-cp" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Cerebral Palsy" />
                     <label class="usa-checkbox__label" for="dx-cp">Cerebral Palsy</label>
                   </div>
                 </div>
@@ -854,55 +854,55 @@
               <div class="display-flex flex-wrap gap-1 margin-top-1">
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-heart" type="checkbox" name="diagnosis" value="Heart Condition" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-heart" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Heart Condition" />
                     <label class="usa-checkbox__label" for="dx-heart">Heart Condition</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-lung" type="checkbox" name="diagnosis" value="Lung Condition" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-lung" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Lung Condition" />
                     <label class="usa-checkbox__label" for="dx-lung">Lung Condition</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-asthma" type="checkbox" name="diagnosis" value="Asthma" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-asthma" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Asthma" />
                     <label class="usa-checkbox__label" for="dx-asthma">Asthma</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-cancer" type="checkbox" name="diagnosis" value="Cancer" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-cancer" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Cancer" />
                     <label class="usa-checkbox__label" for="dx-cancer">Cancer</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-esrd" type="checkbox" name="diagnosis" value="End Stage Renal Disease" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-esrd" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="End Stage Renal Disease" />
                     <label class="usa-checkbox__label" for="dx-esrd">End Stage Renal Disease</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-stroke" type="checkbox" name="diagnosis" value="Stroke" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-stroke" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Stroke" />
                     <label class="usa-checkbox__label" for="dx-stroke">Stroke</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-dementia" type="checkbox" name="diagnosis" value="Dementia" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-dementia" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Dementia" />
                     <label class="usa-checkbox__label" for="dx-dementia">Dementia</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-autism" type="checkbox" name="diagnosis" value="Autism Spectrum Disorder" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-autism" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Autism Spectrum Disorder" />
                     <label class="usa-checkbox__label" for="dx-autism">Autism Spectrum Disorder</label>
                   </div>
                 </div>
                 <div>
                   <div class="usa-checkbox">
-                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-other" type="checkbox" name="diagnosis" value="Other" />
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-other" type="checkbox" name="diagnosis" data-required-group="diagnosis" value="Other" />
                     <label class="usa-checkbox__label" for="dx-other">Other</label>
                   </div>
                 </div>
@@ -972,10 +972,10 @@
         <div class="usa-card__container border-1px border-base-light radius-md">
           <div class="usa-card__header border-bottom-1px border-base-light padding-2">
             <h2 id="section7-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
-              <span class="text-primary">6.</span>&nbsp; CERTIFICATION
+              <span class="text-primary">7.</span>&nbsp; CERTIFICATION
             </h2>
           </div>
-          <div class="usa-card__body padding-3">
+          <div class="usa-card__body usa-form maxw-none padding-3">
 
             <div class="usa-summary-box margin-bottom-3" role="note">
               <div class="usa-summary-box__body">
@@ -984,9 +984,11 @@
             </div>
 
             <!-- Certification checkbox -->
-            <div class="usa-checkbox margin-bottom-3">
-              <input class="usa-checkbox__input usa-checkbox__input--tile" id="certify" name="certify" type="checkbox" value="certified" required />
-              <label class="usa-checkbox__label" for="certify">I certify that all information in this application is true and accurate, and I understand and agree to the terms above.</label>
+            <div class="usa-form-group margin-bottom-3">
+              <div class="usa-checkbox">
+                <input class="usa-checkbox__input usa-checkbox__input--tile" id="certify" name="certify" type="checkbox" value="certified" data-required-group="certify" />
+                <label class="usa-checkbox__label" for="certify">I certify that all information in this application is true and accurate, and I understand and agree to the terms above.</label>
+              </div>
             </div>
 
             <div class="usa-form-group">
@@ -996,7 +998,7 @@
 
             <div class="usa-form-group">
               <label class="usa-label font-sans-xs text-bold" for="cert-date">Date <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-              <input class="usa-input" id="cert-date" name="cert-date" type="text" readonly required />
+              <input class="usa-input usa-input--disabled" id="cert-date" name="cert-date" type="text" readonly required />
             </div>
 
           </div>
@@ -1012,9 +1014,8 @@
 </main>
 
 <script>
-  (function () {
-    // ── Step data ──────────────────────────────────────────────────────────
-    var STEP_LABELS = [
+  (() => {
+    const STEP_LABELS = [
       'Applicant Information',
       'Primary Driver Information',
       'Required Documents',
@@ -1023,31 +1024,25 @@
       'Disability Information',
       'Certification'
     ];
-    var TOTAL = STEP_LABELS.length;
-    var currentStep = 1;
+    const TOTAL = STEP_LABELS.length;
+    let currentStep = 1;
 
-    var sections = Array.from(document.querySelectorAll('[data-step]'));
-    var segments = document.querySelectorAll('.usa-step-indicator__segment');
-    var currentStepEl = document.querySelector('.usa-step-indicator__current-step');
-    var headingTextEl = document.getElementById('step-heading-text');
+    const sections    = Array.from(document.querySelectorAll('[data-step]'));
+    const segments    = document.querySelectorAll('.usa-step-indicator__segment');
+    const currentStepEl = document.querySelector('.usa-step-indicator__current-step');
+    const headingTextEl = document.getElementById('step-heading-text');
 
     // ── Render step state ──────────────────────────────────────────────────
     function renderStep(step) {
-      // Show/hide sections
-      sections.forEach(function (sec) {
-        var s = parseInt(sec.getAttribute('data-step'), 10);
-        sec.classList.toggle('display-none', s !== step);
+      sections.forEach(sec => {
+        sec.classList.toggle('display-none', parseInt(sec.getAttribute('data-step'), 10) !== step);
       });
 
-      // Update indicator segments
-      segments.forEach(function (seg, i) {
-        var n = i + 1;
-        seg.classList.remove(
-          'usa-step-indicator__segment--complete',
-          'usa-step-indicator__segment--current'
-        );
+      segments.forEach((seg, i) => {
+        const n = i + 1;
+        seg.classList.remove('usa-step-indicator__segment--complete', 'usa-step-indicator__segment--current');
         seg.removeAttribute('aria-current');
-        var srSpan = seg.querySelector('.usa-sr-only');
+        const srSpan = seg.querySelector('.usa-sr-only');
         if (n < step) {
           seg.classList.add('usa-step-indicator__segment--complete');
           if (srSpan) srSpan.textContent = 'completed';
@@ -1060,16 +1055,12 @@
         }
       });
 
-      // Update header counter + heading text
       currentStepEl.textContent = step;
       headingTextEl.textContent = STEP_LABELS[step - 1];
-
-      // Scroll to top of page
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ── Validation ─────────────────────────────────────────────────────────
-
+    // ── Validation helpers ─────────────────────────────────────────────────
     function getErrorContainer(el) {
       if (el.tagName === 'FIELDSET') return el;
       return el.closest('.usa-form-group') || el.parentElement;
@@ -1077,15 +1068,14 @@
 
     function setError(container, message) {
       container.classList.add('usa-form-group--error');
-      var existing = container.querySelector('.usa-error-message[data-validation]');
+      let existing = container.querySelector('.usa-error-message[data-validation]');
       if (!existing) {
-        var span = document.createElement('span');
+        const span = document.createElement('span');
         span.className = 'usa-error-message';
         span.setAttribute('data-validation', '1');
         span.setAttribute('role', 'alert');
         span.textContent = message;
-        // Insert after the legend (fieldsets) or after the label (inputs)
-        var anchor = container.querySelector('legend') || container.querySelector('.usa-label');
+        const anchor = container.querySelector('legend') || container.querySelector('.usa-label');
         if (anchor && anchor.parentNode === container) {
           anchor.insertAdjacentElement('afterend', span);
         } else {
@@ -1094,88 +1084,77 @@
       } else {
         existing.textContent = message;
       }
-      // Red border on the input/select/textarea/file
-      var field = container.querySelector('input:not([type=radio]):not([type=checkbox]), select, textarea');
+      const field = container.querySelector('input:not([type=radio]):not([type=checkbox]), select, textarea');
       if (field) field.classList.add('usa-input--error');
     }
 
     function clearError(container) {
       container.classList.remove('usa-form-group--error');
-      var msg = container.querySelector('.usa-error-message[data-validation]');
+      const msg = container.querySelector('.usa-error-message[data-validation]');
       if (msg) msg.remove();
-      var field = container.querySelector('.usa-input--error');
+      const field = container.querySelector('.usa-input--error');
       if (field) field.classList.remove('usa-input--error');
     }
 
-    // Returns true if the step is valid; false + shows errors if not.
+    // ── Step validation ────────────────────────────────────────────────────
     function validateStep(stepNum) {
-      var section = document.querySelector('[data-step="' + stepNum + '"]');
-      var valid = true;
+      const section = document.querySelector(`[data-step="${stepNum}"]`);
+      let valid = true;
 
-      // ── Text / date / number / email / tel inputs and selects / textareas ──
-      section.querySelectorAll('input[required], select[required], textarea[required]').forEach(function (el) {
-        if (el.type === 'radio' || el.type === 'checkbox') return; // handled below
-        var container = getErrorContainer(el);
-        var val = el.value.trim();
-        var msg = '';
+      // Text / date / number / email / tel + select + textarea
+      section.querySelectorAll('input[required], select[required], textarea[required]').forEach(el => {
+        if (el.type === 'radio' || el.type === 'checkbox') return;
+        const container = getErrorContainer(el);
+        const val = el.value.trim();
+        let msg = '';
 
         if (!val) {
           msg = 'This field is required.';
         } else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
           msg = 'Enter a valid email address.';
-        } else if (el.pattern && !new RegExp('^(?:' + el.pattern + ')$').test(val)) {
-          msg = 'Enter a valid value.';
+        } else if (el.pattern) {
+          // Use the attribute value directly — never interpolate user-supplied strings into RegExp
+          try {
+            if (!new RegExp(`^(?:${el.getAttribute('pattern')})$`).test(val)) msg = 'Enter a valid value.';
+          } catch (_) { /* malformed pattern — skip */ }
         } else if (el.type === 'date' && isNaN(new Date(val).getTime())) {
           msg = 'Enter a valid date.';
         }
 
-        if (msg) {
-          setError(container, msg);
-          valid = false;
-        } else {
-          clearError(container);
-        }
+        if (msg) { setError(container, msg); valid = false; }
+        else clearError(container);
       });
 
-      // ── Radio groups (at least one selected) ──
-      var radioNames = {};
-      section.querySelectorAll('input[type=radio][required]').forEach(function (r) {
-        radioNames[r.name] = true;
-      });
-      Object.keys(radioNames).forEach(function (name) {
-        var radios = section.querySelectorAll('input[type=radio][name="' + name + '"]');
-        var checked = Array.from(radios).some(function (r) { return r.checked; });
-        var fieldset = radios[0] ? radios[0].closest('fieldset') : null;
+      // Radio groups
+      const radioNames = {};
+      section.querySelectorAll('input[type=radio][required]').forEach(r => { radioNames[r.name] = true; });
+      Object.keys(radioNames).forEach(name => {
+        const radios  = section.querySelectorAll(`input[type=radio][name="${name}"]`);
+        const checked = Array.from(radios).some(r => r.checked);
+        const fieldset = radios[0]?.closest('fieldset');
         if (!fieldset) return;
-        if (!checked) {
-          setError(fieldset, 'Please select an option.');
-          valid = false;
-        } else {
-          clearError(fieldset);
-        }
+        if (!checked) { setError(fieldset, 'Please select an option.'); valid = false; }
+        else clearError(fieldset);
       });
 
-      // ── Checkbox groups (at least one checked, for groups with data-required-group) ──
-      var checkNames = {};
-      section.querySelectorAll('input[type=checkbox][data-required-group]').forEach(function (c) {
-        checkNames[c.getAttribute('data-required-group')] = true;
+      // Checkbox groups (data-required-group)
+      const checkGroups = {};
+      section.querySelectorAll('input[type=checkbox][data-required-group]').forEach(c => {
+        checkGroups[c.dataset.requiredGroup] = true;
       });
-      Object.keys(checkNames).forEach(function (group) {
-        var boxes = section.querySelectorAll('input[type=checkbox][data-required-group="' + group + '"]');
-        var checked = Array.from(boxes).some(function (c) { return c.checked; });
-        var fieldset = boxes[0] ? boxes[0].closest('fieldset') : null;
-        if (!fieldset) return;
-        if (!checked) {
-          setError(fieldset, 'Please select at least one option.');
-          valid = false;
-        } else {
-          clearError(fieldset);
-        }
+      Object.keys(checkGroups).forEach(group => {
+        const boxes   = section.querySelectorAll(`input[type=checkbox][data-required-group="${group}"]`);
+        const checked = Array.from(boxes).some(c => c.checked);
+        // For the certify checkbox the container is the wrapping usa-form-group, not a fieldset
+        const container = boxes[0]?.closest('fieldset') || boxes[0]?.closest('.usa-form-group');
+        if (!container) return;
+        if (!checked) { setError(container, 'Please select at least one option.'); valid = false; }
+        else clearError(container);
       });
 
-      // ── File inputs ──
-      section.querySelectorAll('input[type=file][required]').forEach(function (el) {
-        var container = getErrorContainer(el);
+      // File inputs
+      section.querySelectorAll('input[type=file][required]').forEach(el => {
+        const container = getErrorContainer(el);
         if (!el.files || el.files.length === 0) {
           setError(container, 'Please upload a file.');
           valid = false;
@@ -1184,83 +1163,69 @@
         }
       });
 
-      // Scroll to first error if any
+      // Move keyboard focus to the first error (WCAG 3.3.1)
       if (!valid) {
-        var firstError = section.querySelector('.usa-form-group--error');
-        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const firstError = section.querySelector('.usa-form-group--error, fieldset.usa-form-group--error');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const focusTarget = firstError.querySelector('input, select, textarea, legend');
+          if (focusTarget) focusTarget.focus({ preventScroll: true });
+        }
       }
 
       return valid;
     }
 
     // ── Navigation ─────────────────────────────────────────────────────────
-    document.getElementById('renewal-form').addEventListener('click', function (e) {
+    document.getElementById('renewal-form').addEventListener('click', e => {
       if (e.target.hasAttribute('data-next-step')) {
         if (!validateStep(currentStep)) return;
-        if (currentStep < TOTAL) {
-          currentStep++;
-          renderStep(currentStep);
-        }
+        if (currentStep < TOTAL) { currentStep++; renderStep(currentStep); }
       } else if (e.target.hasAttribute('data-prev-step')) {
-        if (currentStep > 1) {
-          currentStep--;
-          renderStep(currentStep);
-        }
+        if (currentStep > 1) { currentStep--; renderStep(currentStep); }
       }
     });
 
-    document.getElementById('renewal-form').addEventListener('submit', function (e) {
+    document.getElementById('renewal-form').addEventListener('submit', e => {
       if (!validateStep(currentStep)) e.preventDefault();
     });
 
     // ── Init ───────────────────────────────────────────────────────────────
     renderStep(1);
 
-    // ── Auto-fill today's date ─────────────────────────────────────────────
-    var d = new Date();
-    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    document.getElementById('cert-date').value = months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+    const d = new Date();
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('cert-date').value = `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
 
-    // ── Age from DOB ───────────────────────────────────────────────────────
     document.getElementById('dob').addEventListener('change', function () {
-      var dob = new Date(this.value);
+      const dob = new Date(this.value);
       if (isNaN(dob.getTime())) { document.getElementById('age').value = ''; return; }
-      var today = new Date();
-      var age = today.getFullYear() - dob.getFullYear();
-      var m = today.getMonth() - dob.getMonth();
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
       if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
       document.getElementById('age').value = age >= 0 ? age : '';
     });
 
-    // ── Show/hide frequency description ───────────────────────────────────
-    document.querySelectorAll('input[name="leave-frequency"]').forEach(function (radio) {
+    document.querySelectorAll('input[name="leave-frequency"]').forEach(radio => {
       radio.addEventListener('change', function () {
-        var wrap = document.getElementById('freq-description-wrap');
-        var textarea = document.getElementById('freq-description');
-        if (this.value === 'Other') {
-          wrap.classList.remove('display-none');
-          textarea.required = true;
-        } else {
-          wrap.classList.add('display-none');
-          textarea.required = false;
-          textarea.value = '';
-        }
+        const wrap = document.getElementById('freq-description-wrap');
+        const textarea = document.getElementById('freq-description');
+        const isOther = this.value === 'Other';
+        wrap.classList.toggle('display-none', !isOther);
+        textarea.required = isOther;
+        if (!isOther) textarea.value = '';
       });
     });
 
-    // ── Show/hide adaptive equipment description ───────────────────────────
-    document.querySelectorAll('input[name="adaptive-equipment"]').forEach(function (radio) {
+    document.querySelectorAll('input[name="adaptive-equipment"]').forEach(radio => {
       radio.addEventListener('change', function () {
-        var wrap = document.getElementById('adaptive-description-wrap');
-        var textarea = document.getElementById('adaptive-description');
-        if (this.value === 'Yes') {
-          wrap.classList.remove('display-none');
-          textarea.required = true;
-        } else {
-          wrap.classList.add('display-none');
-          textarea.required = false;
-          textarea.value = '';
-        }
+        const wrap = document.getElementById('adaptive-description-wrap');
+        const textarea = document.getElementById('adaptive-description');
+        const isYes = this.value === 'Yes';
+        wrap.classList.toggle('display-none', !isYes);
+        textarea.required = isYes;
+        if (!isYes) textarea.value = '';
       });
     });
   })();
