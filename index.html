@@ -66,116 +66,85 @@
           </div>
           <div class="usa-card__body padding-3">
 
-            <!-- Name row -->
-            <div class="grid-row grid-gap">
-              <div class="grid-col-12 tablet:grid-col-4">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="first-name">First Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="first-name" name="first-name" type="text" placeholder="First name" required autocomplete="given-name" />
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-4">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="middle-initial">Middle Initial</label>
-                <input class="usa-input" id="middle-initial" name="middle-initial" type="text" placeholder="M" maxlength="1" autocomplete="additional-name" />
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-4">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="last-name">Last Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="last-name" name="last-name" type="text" placeholder="Last name" required autocomplete="family-name" />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="first-name">First Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="first-name" name="first-name" type="text" placeholder="First name" required autocomplete="given-name" />
             </div>
 
-            <!-- Address row -->
-            <div class="grid-row grid-gap margin-top-2">
-              <div class="grid-col-12 tablet:grid-col-8">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="street-address">Street Number &amp; Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="street-address" name="street-address" type="text" placeholder="e.g. 1 City Hall Square" required autocomplete="street-address" />
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-4">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="apt-unit">Apt / Unit</label>
-                <input class="usa-input" id="apt-unit" name="apt-unit" type="text" placeholder="Apt, Suite..." autocomplete="address-line2" />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="middle-initial">Middle Initial</label>
+              <input class="usa-input" id="middle-initial" name="middle-initial" type="text" placeholder="M" maxlength="1" autocomplete="additional-name" />
             </div>
 
-            <!-- Neighborhood + Zip -->
-            <div class="grid-row grid-gap margin-top-2">
-              <div class="grid-col-12 tablet:grid-col-8">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="neighborhood">Neighborhood <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <select class="usa-select" id="neighborhood" name="neighborhood" required>
-                  <option value="">Please Select</option>
-                  <option>Allston</option>
-                  <option>Back Bay</option>
-                  <option>Bay Village</option>
-                  <option>Beacon Hill</option>
-                  <option>Brighton</option>
-                  <option>Charlestown</option>
-                  <option>Chinatown</option>
-                  <option>Dorchester</option>
-                  <option>Downtown</option>
-                  <option>East Boston</option>
-                  <option>Fenway</option>
-                  <option>Hyde Park</option>
-                  <option>Jamaica Plain</option>
-                  <option>Mattapan</option>
-                  <option>Mid-Dorchester</option>
-                  <option>Mission Hill</option>
-                  <option>North End</option>
-                  <option>Roslindale</option>
-                  <option>Roxbury</option>
-                  <option>South Boston</option>
-                  <option>South End</option>
-                  <option>West End</option>
-                  <option>West Roxbury</option>
-                  <option>Wharf District</option>
-                </select>
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-4">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="zip-code">Zip Code <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="zip-code" name="zip-code" type="text" placeholder="02108" required autocomplete="postal-code" pattern="[0-9]{5}" />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="last-name">Last Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="last-name" name="last-name" type="text" placeholder="Last name" required autocomplete="family-name" />
             </div>
 
-            <!-- DOB + Age -->
-            <div class="grid-row grid-gap margin-top-2">
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="dob">Date of Birth <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="dob" name="dob" type="date" required autocomplete="bday" />
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="age">Age</label>
-                <input class="usa-input" id="age" name="age" type="text" readonly aria-label="Age calculated from date of birth" />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="street-address">Street Number &amp; Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="street-address" name="street-address" type="text" placeholder="e.g. 1 City Hall Square" required autocomplete="street-address" />
             </div>
 
-            <!-- Phone + Email -->
-            <div class="grid-row grid-gap margin-top-2">
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="phone">Phone <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="phone" name="phone" type="tel" placeholder="(617) 555-0100" required autocomplete="tel" />
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="email">Email Address <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="email" name="email" type="email" placeholder="name@email.com" required autocomplete="email" />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="apt-unit">Apt / Unit</label>
+              <input class="usa-input" id="apt-unit" name="apt-unit" type="text" placeholder="Apt, Suite..." autocomplete="address-line2" />
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="neighborhood">Neighborhood <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <select class="usa-select" id="neighborhood" name="neighborhood" required>
+                <option value="">Please Select</option>
+                <option>Allston</option>
+                <option>Back Bay</option>
+                <option>Bay Village</option>
+                <option>Beacon Hill</option>
+                <option>Brighton</option>
+                <option>Charlestown</option>
+                <option>Chinatown</option>
+                <option>Dorchester</option>
+                <option>Downtown</option>
+                <option>East Boston</option>
+                <option>Fenway</option>
+                <option>Hyde Park</option>
+                <option>Jamaica Plain</option>
+                <option>Mattapan</option>
+                <option>Mid-Dorchester</option>
+                <option>Mission Hill</option>
+                <option>North End</option>
+                <option>Roslindale</option>
+                <option>Roxbury</option>
+                <option>South Boston</option>
+                <option>South End</option>
+                <option>West End</option>
+                <option>West Roxbury</option>
+                <option>Wharf District</option>
+              </select>
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="zip-code">Zip Code <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="zip-code" name="zip-code" type="text" placeholder="02108" required autocomplete="postal-code" pattern="[0-9]{5}" />
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="dob">Date of Birth <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="dob" name="dob" type="date" required autocomplete="bday" />
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="age">Age</label>
+              <input class="usa-input" id="age" name="age" type="text" readonly aria-label="Age calculated from date of birth" />
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="phone">Phone <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="phone" name="phone" type="tel" placeholder="(617) 555-0100" required autocomplete="tel" />
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="email">Email Address <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="email" name="email" type="email" placeholder="name@email.com" required autocomplete="email" />
             </div>
 
             <!-- Leave frequency -->
@@ -228,83 +197,65 @@
           </div>
           <div class="usa-card__body padding-3">
 
-            <!-- Name row -->
-            <div class="grid-row grid-gap">
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="driver-first-name">Primary Driver First Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="driver-first-name" name="driver-first-name" type="text" placeholder="First name" required autocomplete="off" />
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="driver-last-name">Primary Driver Last Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="driver-last-name" name="driver-last-name" type="text" placeholder="Last name" required autocomplete="off" />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="driver-first-name">Primary Driver First Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="driver-first-name" name="driver-first-name" type="text" placeholder="First name" required autocomplete="off" />
             </div>
 
-            <!-- Driver address -->
-            <div class="grid-row grid-gap margin-top-2">
-              <div class="grid-col-12 tablet:grid-col-3">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="driver-street-number">Street Number <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="driver-street-number" name="driver-street-number" type="text" placeholder="e.g. 1" required />
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-5">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="driver-street-name">Street Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="driver-street-name" name="driver-street-name" type="text" placeholder="e.g. City Hall Square" required />
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-4">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="driver-apt">Apt # (if applicable)</label>
-                <input class="usa-input" id="driver-apt" name="driver-apt" type="text" placeholder="Apt, Suite..." />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="driver-last-name">Primary Driver Last Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="driver-last-name" name="driver-last-name" type="text" placeholder="Last name" required autocomplete="off" />
             </div>
 
-            <div class="grid-row grid-gap margin-top-2">
-              <div class="grid-col-12 tablet:grid-col-8">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="driver-neighborhood">Neighborhood <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <select class="usa-select" id="driver-neighborhood" name="driver-neighborhood" required>
-                  <option value="">Please Select</option>
-                  <option>Allston</option>
-                  <option>Back Bay</option>
-                  <option>Bay Village</option>
-                  <option>Beacon Hill</option>
-                  <option>Brighton</option>
-                  <option>Charlestown</option>
-                  <option>Chinatown</option>
-                  <option>Dorchester</option>
-                  <option>Downtown</option>
-                  <option>East Boston</option>
-                  <option>Fenway</option>
-                  <option>Hyde Park</option>
-                  <option>Jamaica Plain</option>
-                  <option>Mattapan</option>
-                  <option>Mid-Dorchester</option>
-                  <option>Mission Hill</option>
-                  <option>North End</option>
-                  <option>Roslindale</option>
-                  <option>Roxbury</option>
-                  <option>South Boston</option>
-                  <option>South End</option>
-                  <option>West End</option>
-                  <option>West Roxbury</option>
-                  <option>Wharf District</option>
-                </select>
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-4">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="driver-zip">Zip Code <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="driver-zip" name="driver-zip" type="text" placeholder="02108" required pattern="[0-9]{5}" />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="driver-street-number">Street Number <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="driver-street-number" name="driver-street-number" type="text" placeholder="e.g. 1" required />
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="driver-street-name">Street Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="driver-street-name" name="driver-street-name" type="text" placeholder="e.g. City Hall Square" required />
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="driver-apt">Apt # (if applicable)</label>
+              <input class="usa-input" id="driver-apt" name="driver-apt" type="text" placeholder="Apt, Suite..." />
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="driver-neighborhood">Neighborhood <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <select class="usa-select" id="driver-neighborhood" name="driver-neighborhood" required>
+                <option value="">Please Select</option>
+                <option>Allston</option>
+                <option>Back Bay</option>
+                <option>Bay Village</option>
+                <option>Beacon Hill</option>
+                <option>Brighton</option>
+                <option>Charlestown</option>
+                <option>Chinatown</option>
+                <option>Dorchester</option>
+                <option>Downtown</option>
+                <option>East Boston</option>
+                <option>Fenway</option>
+                <option>Hyde Park</option>
+                <option>Jamaica Plain</option>
+                <option>Mattapan</option>
+                <option>Mid-Dorchester</option>
+                <option>Mission Hill</option>
+                <option>North End</option>
+                <option>Roslindale</option>
+                <option>Roxbury</option>
+                <option>South Boston</option>
+                <option>South End</option>
+                <option>West End</option>
+                <option>West Roxbury</option>
+                <option>Wharf District</option>
+              </select>
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="driver-zip">Zip Code <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="driver-zip" name="driver-zip" type="text" placeholder="02108" required pattern="[0-9]{5}" />
             </div>
 
             <!-- Relationship -->
@@ -533,46 +484,29 @@
               </div>
             </fieldset>
 
-            <!-- Vehicle make/model -->
-            <div class="grid-row grid-gap margin-top-3">
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="vehicle-make">Vehicle Make <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="vehicle-make" name="vehicle-make" type="text" placeholder="e.g. Toyota" required />
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="vehicle-model">Vehicle Model <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="vehicle-model" name="vehicle-model" type="text" placeholder="e.g. Camry" required />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="vehicle-make">Vehicle Make <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="vehicle-make" name="vehicle-make" type="text" placeholder="e.g. Toyota" required />
             </div>
 
-            <!-- License plate -->
-            <div class="grid-row margin-top-2">
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="license-plate">License Plate Number</label>
-                <input class="usa-input" id="license-plate" name="license-plate" type="text" placeholder="ABC 1234" />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="vehicle-model">Vehicle Model <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="vehicle-model" name="vehicle-model" type="text" placeholder="e.g. Camry" required />
             </div>
 
-            <!-- DL expiration + number -->
-            <div class="grid-row grid-gap margin-top-2">
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="dl-expiration">Driver's License Expiration Date <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="dl-expiration" name="dl-expiration" type="date" required />
-                </div>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="dl-number">Driver's License Number <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="dl-number" name="dl-number" type="text" placeholder="S12345678" required />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="license-plate">License Plate Number</label>
+              <input class="usa-input" id="license-plate" name="license-plate" type="text" placeholder="ABC 1234" />
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="dl-expiration">Driver's License Expiration Date <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="dl-expiration" name="dl-expiration" type="date" required />
+            </div>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="dl-number">Driver's License Number <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="dl-number" name="dl-number" type="text" placeholder="S12345678" required />
             </div>
 
             <!-- Adaptive equipment -->
@@ -619,53 +553,47 @@
           </div>
           <div class="usa-card__body padding-3">
 
-            <!-- Own property + Public housing (2-column) -->
-            <div class="grid-row grid-gap">
-              <div class="grid-col-12 tablet:grid-col-7">
-                <fieldset class="usa-fieldset border-0 padding-0">
-                  <legend class="usa-legend font-sans-xs text-bold">Do you own the property? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
-                  <div class="display-flex flex-wrap gap-1 margin-top-1">
-                    <div>
-                      <div class="usa-radio">
-                        <input class="usa-radio__input usa-radio__input--tile" id="own-yes" type="radio" name="own-property" value="I own property" required />
-                        <label class="usa-radio__label" for="own-yes">I own property</label>
-                      </div>
-                    </div>
-                    <div>
-                      <div class="usa-radio">
-                        <input class="usa-radio__input usa-radio__input--tile" id="own-relative" type="radio" name="own-property" value="Relative owns property" />
-                        <label class="usa-radio__label" for="own-relative">Relative owns property</label>
-                      </div>
-                    </div>
-                    <div>
-                      <div class="usa-radio">
-                        <input class="usa-radio__input usa-radio__input--tile" id="own-no" type="radio" name="own-property" value="No" />
-                        <label class="usa-radio__label" for="own-no">No</label>
-                      </div>
-                    </div>
+            <fieldset class="usa-fieldset border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Do you own the property? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="own-yes" type="radio" name="own-property" value="I own property" required />
+                    <label class="usa-radio__label" for="own-yes">I own property</label>
                   </div>
-                </fieldset>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-5">
-                <fieldset class="usa-fieldset border-0 padding-0">
-                  <legend class="usa-legend font-sans-xs text-bold">Is this Public Housing? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
-                  <div class="display-flex flex-wrap gap-1 margin-top-1">
-                    <div>
-                      <div class="usa-radio">
-                        <input class="usa-radio__input usa-radio__input--tile" id="public-housing-yes" type="radio" name="public-housing" value="Yes" required />
-                        <label class="usa-radio__label" for="public-housing-yes">Yes</label>
-                      </div>
-                    </div>
-                    <div>
-                      <div class="usa-radio">
-                        <input class="usa-radio__input usa-radio__input--tile" id="public-housing-no" type="radio" name="public-housing" value="No" />
-                        <label class="usa-radio__label" for="public-housing-no">No</label>
-                      </div>
-                    </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="own-relative" type="radio" name="own-property" value="Relative owns property" />
+                    <label class="usa-radio__label" for="own-relative">Relative owns property</label>
                   </div>
-                </fieldset>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="own-no" type="radio" name="own-property" value="No" />
+                    <label class="usa-radio__label" for="own-no">No</label>
+                  </div>
+                </div>
               </div>
-            </div>
+            </fieldset>
+
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Is this Public Housing? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="public-housing-yes" type="radio" name="public-housing" value="Yes" required />
+                    <label class="usa-radio__label" for="public-housing-yes">Yes</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="public-housing-no" type="radio" name="public-housing" value="No" />
+                    <label class="usa-radio__label" for="public-housing-no">No</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
 
             <!-- Off-street parking -->
             <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
@@ -691,56 +619,45 @@
               </div>
             </fieldset>
 
-            <!-- Reside year-round + Existing signs (2-column) -->
-            <div class="grid-row grid-gap margin-top-3">
-              <div class="grid-col-12 tablet:grid-col-6">
-                <fieldset class="usa-fieldset border-0 padding-0">
-                  <legend class="usa-legend font-sans-xs text-bold">Do you reside here year-round? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
-                  <div class="display-flex flex-wrap gap-1 margin-top-1">
-                    <div>
-                      <div class="usa-radio">
-                        <input class="usa-radio__input usa-radio__input--tile" id="yearround-yes" type="radio" name="year-round" value="Yes" required />
-                        <label class="usa-radio__label" for="yearround-yes">Yes</label>
-                      </div>
-                    </div>
-                    <div>
-                      <div class="usa-radio">
-                        <input class="usa-radio__input usa-radio__input--tile" id="yearround-no" type="radio" name="year-round" value="No" />
-                        <label class="usa-radio__label" for="yearround-no">No</label>
-                      </div>
-                    </div>
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Do you reside here year-round? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="yearround-yes" type="radio" name="year-round" value="Yes" required />
+                    <label class="usa-radio__label" for="yearround-yes">Yes</label>
                   </div>
-                </fieldset>
-              </div>
-              <div class="grid-col-12 tablet:grid-col-6">
-                <fieldset class="usa-fieldset border-0 padding-0">
-                  <legend class="usa-legend font-sans-xs text-bold">Existing Accessible Parking signs posted? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
-                  <div class="display-flex flex-wrap gap-1 margin-top-1">
-                    <div>
-                      <div class="usa-radio">
-                        <input class="usa-radio__input usa-radio__input--tile" id="signs-yes" type="radio" name="existing-signs" value="Yes" required />
-                        <label class="usa-radio__label" for="signs-yes">Yes</label>
-                      </div>
-                    </div>
-                    <div>
-                      <div class="usa-radio">
-                        <input class="usa-radio__input usa-radio__input--tile" id="signs-no" type="radio" name="existing-signs" value="No" />
-                        <label class="usa-radio__label" for="signs-no">No</label>
-                      </div>
-                    </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="yearround-no" type="radio" name="year-round" value="No" />
+                    <label class="usa-radio__label" for="yearround-no">No</label>
                   </div>
-                </fieldset>
-              </div>
-            </div>
-
-            <!-- Accessible parking spaces on block -->
-            <div class="grid-row margin-top-3">
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="parking-spaces">How many Accessible Parking Spaces on your block? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="parking-spaces" name="parking-spaces" type="number" min="0" value="0" required />
                 </div>
               </div>
+            </fieldset>
+
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Existing Accessible Parking signs posted? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="signs-yes" type="radio" name="existing-signs" value="Yes" required />
+                    <label class="usa-radio__label" for="signs-yes">Yes</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="signs-no" type="radio" name="existing-signs" value="No" />
+                    <label class="usa-radio__label" for="signs-no">No</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="parking-spaces">How many Accessible Parking Spaces on your block? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="parking-spaces" name="parking-spaces" type="number" min="0" value="0" required />
             </div>
 
             <!-- Parking restrictions -->
@@ -780,14 +697,9 @@
               </div>
             </fieldset>
 
-            <!-- Floor -->
-            <div class="grid-row margin-top-3">
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="floor">What floor do you live on? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="floor" name="floor" type="text" placeholder="e.g. 1, Ground..." required />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="floor">What floor do you live on? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="floor" name="floor" type="text" placeholder="e.g. 1, Ground..." required />
             </div>
 
             <!-- Home entry method -->
@@ -998,7 +910,7 @@
             </fieldset>
 
             <!-- Symptoms -->
-            <div class="margin-top-3">
+            <div class="usa-form-group">
               <label class="usa-label font-sans-xs text-bold" for="symptoms">Symptoms affecting your ability to walk <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
               <textarea class="usa-textarea" id="symptoms" name="symptoms" placeholder="Describe the symptoms that affect your mobility..." required rows="4"></textarea>
             </div>
@@ -1022,14 +934,9 @@
               </div>
             </fieldset>
 
-            <!-- Blocks can walk -->
-            <div class="grid-row margin-top-3">
-              <div class="grid-col-12 tablet:grid-col-6">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="blocks-walk">How many city blocks can you walk without resting? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="blocks-walk" name="blocks-walk" type="number" min="0" placeholder="e.g. 1" required />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="blocks-walk">How many city blocks can you walk without resting? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="blocks-walk" name="blocks-walk" type="number" min="0" placeholder="e.g. 1" required />
             </div>
 
             <!-- Mobility devices -->
@@ -1082,24 +989,14 @@
               <label class="usa-checkbox__label" for="certify">I certify that all information in this application is true and accurate, and I understand and agree to the terms above.</label>
             </div>
 
-            <!-- Applicant name (signature) -->
-            <div class="grid-row margin-top-2">
-              <div class="grid-col-12 tablet:grid-col-8">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="applicant-name-cert">Applicant Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="applicant-name-cert" name="applicant-name-cert" type="text" placeholder="Type your full legal name" required autocomplete="name" />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="applicant-name-cert">Applicant Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="applicant-name-cert" name="applicant-name-cert" type="text" placeholder="Type your full legal name" required autocomplete="name" />
             </div>
 
-            <!-- Date (auto-filled) -->
-            <div class="grid-row margin-top-2">
-              <div class="grid-col-12 tablet:grid-col-8">
-                <div class="usa-form-group">
-                <label class="usa-label font-sans-xs text-bold" for="cert-date">Date <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
-                <input class="usa-input" id="cert-date" name="cert-date" type="text" readonly required />
-                </div>
-              </div>
+            <div class="usa-form-group">
+              <label class="usa-label font-sans-xs text-bold" for="cert-date">Date <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <input class="usa-input" id="cert-date" name="cert-date" type="text" readonly required />
             </div>
 
           </div>
@@ -1173,9 +1070,6 @@
 
     // ── Validation ─────────────────────────────────────────────────────────
 
-    // Find the error container for a given element.
-    // For inputs/selects/textareas: the nearest .grid-col-* or .grid-row ancestor.
-    // For fieldsets (radio/checkbox groups): the fieldset itself.
     function getErrorContainer(el) {
       if (el.tagName === 'FIELDSET') return el;
       return el.closest('.usa-form-group') || el.parentElement;
