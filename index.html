@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessible Parking Renewal Application</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/uswds-init.min.js"></script>
+</head>
+<body class="usa-body">
+
+<main id="main-content" class="usa-section padding-y-4">
+  <div class="grid-container">
+
+    <div class="margin-bottom-2">
+      <h1 class="usa-prose-h1 text-primary-dark font-sans-2xl text-bold margin-bottom-0">Accessible Parking Renewal</h1>
+      <p class="usa-prose font-sans-sm text-base margin-top-1">City of Boston — Transportation Department</p>
+    </div>
+
+    <!-- ===== STEP INDICATOR ===== -->
+    <div class="usa-step-indicator usa-step-indicator--counters margin-bottom-4" id="step-indicator" aria-label="Form progress">
+      <ol class="usa-step-indicator__segments">
+        <li class="usa-step-indicator__segment usa-step-indicator__segment--current" aria-current="true">
+          <span class="usa-step-indicator__segment-label">Applicant Info <span class="usa-sr-only">current step</span></span>
+        </li>
+        <li class="usa-step-indicator__segment">
+          <span class="usa-step-indicator__segment-label">Primary Driver <span class="usa-sr-only">not completed</span></span>
+        </li>
+        <li class="usa-step-indicator__segment">
+          <span class="usa-step-indicator__segment-label">Documents <span class="usa-sr-only">not completed</span></span>
+        </li>
+        <li class="usa-step-indicator__segment">
+          <span class="usa-step-indicator__segment-label">Vehicle <span class="usa-sr-only">not completed</span></span>
+        </li>
+        <li class="usa-step-indicator__segment">
+          <span class="usa-step-indicator__segment-label">Property <span class="usa-sr-only">not completed</span></span>
+        </li>
+        <li class="usa-step-indicator__segment">
+          <span class="usa-step-indicator__segment-label">Disability <span class="usa-sr-only">not completed</span></span>
+        </li>
+        <li class="usa-step-indicator__segment">
+          <span class="usa-step-indicator__segment-label">Certification <span class="usa-sr-only">not completed</span></span>
+        </li>
+      </ol>
+      <div class="usa-step-indicator__header">
+        <h4 class="usa-step-indicator__heading">
+          <span class="usa-step-indicator__heading-counter">
+            <span class="usa-sr-only">Step</span>
+            <span class="usa-step-indicator__current-step">1</span>
+            <span class="usa-step-indicator__total-steps">of 7</span>
+          </span>
+          <span class="usa-step-indicator__heading-text" id="step-heading-text">Applicant Information</span>
+        </h4>
+      </div>
+    </div>
+
+    <form id="renewal-form" novalidate>
+
+      <!-- ===== SECTION 1: APPLICANT INFORMATION ===== -->
+      <section class="usa-card margin-bottom-4" aria-labelledby="section1-heading" data-step="1">
+        <div class="usa-card__container border-1px border-base-light radius-md">
+          <div class="usa-card__header border-bottom-1px border-base-light padding-2">
+            <h2 id="section1-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
+              <span class="text-primary">1.</span>&nbsp; APPLICANT INFORMATION
+            </h2>
+          </div>
+          <div class="usa-card__body padding-3">
+
+            <!-- Name row -->
+            <div class="grid-row grid-gap">
+              <div class="grid-col-12 tablet:grid-col-4">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="first-name">First Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="first-name" name="first-name" type="text" placeholder="First name" required autocomplete="given-name" />
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-4">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="middle-initial">Middle Initial</label>
+                <input class="usa-input" id="middle-initial" name="middle-initial" type="text" placeholder="M" maxlength="1" autocomplete="additional-name" />
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-4">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="last-name">Last Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="last-name" name="last-name" type="text" placeholder="Last name" required autocomplete="family-name" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Address row -->
+            <div class="grid-row grid-gap margin-top-2">
+              <div class="grid-col-12 tablet:grid-col-8">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="street-address">Street Number &amp; Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="street-address" name="street-address" type="text" placeholder="e.g. 1 City Hall Square" required autocomplete="street-address" />
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-4">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="apt-unit">Apt / Unit</label>
+                <input class="usa-input" id="apt-unit" name="apt-unit" type="text" placeholder="Apt, Suite..." autocomplete="address-line2" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Neighborhood + Zip -->
+            <div class="grid-row grid-gap margin-top-2">
+              <div class="grid-col-12 tablet:grid-col-8">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="neighborhood">Neighborhood <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <select class="usa-select" id="neighborhood" name="neighborhood" required>
+                  <option value="">Please Select</option>
+                  <option>Allston</option>
+                  <option>Back Bay</option>
+                  <option>Bay Village</option>
+                  <option>Beacon Hill</option>
+                  <option>Brighton</option>
+                  <option>Charlestown</option>
+                  <option>Chinatown</option>
+                  <option>Dorchester</option>
+                  <option>Downtown</option>
+                  <option>East Boston</option>
+                  <option>Fenway</option>
+                  <option>Hyde Park</option>
+                  <option>Jamaica Plain</option>
+                  <option>Mattapan</option>
+                  <option>Mid-Dorchester</option>
+                  <option>Mission Hill</option>
+                  <option>North End</option>
+                  <option>Roslindale</option>
+                  <option>Roxbury</option>
+                  <option>South Boston</option>
+                  <option>South End</option>
+                  <option>West End</option>
+                  <option>West Roxbury</option>
+                  <option>Wharf District</option>
+                </select>
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-4">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="zip-code">Zip Code <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="zip-code" name="zip-code" type="text" placeholder="02108" required autocomplete="postal-code" pattern="[0-9]{5}" />
+                </div>
+              </div>
+            </div>
+
+            <!-- DOB + Age -->
+            <div class="grid-row grid-gap margin-top-2">
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="dob">Date of Birth <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="dob" name="dob" type="date" required autocomplete="bday" />
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="age">Age</label>
+                <input class="usa-input" id="age" name="age" type="text" readonly aria-label="Age calculated from date of birth" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Phone + Email -->
+            <div class="grid-row grid-gap margin-top-2">
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="phone">Phone <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="phone" name="phone" type="tel" placeholder="(617) 555-0100" required autocomplete="tel" />
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="email">Email Address <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="email" name="email" type="email" placeholder="name@email.com" required autocomplete="email" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Leave frequency -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">How often does the applicant leave home using this vehicle? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="freq-daily" type="radio" name="leave-frequency" value="Daily" required />
+                    <label class="usa-radio__label" for="freq-daily">Daily</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="freq-weekly" type="radio" name="leave-frequency" value="Weekly" />
+                    <label class="usa-radio__label" for="freq-weekly">Weekly</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="freq-other" type="radio" name="leave-frequency" value="Other" />
+                    <label class="usa-radio__label" for="freq-other">Other</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Conditional: describe frequency -->
+            <div id="freq-description-wrap" class="display-none margin-top-2">
+              <label class="usa-label font-sans-xs text-bold" for="freq-description">Describe where you go on a daily / weekly basis <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <div class="usa-hint margin-bottom-05">If you selected "Other," please explain your frequency.</div>
+              <textarea class="usa-textarea" id="freq-description" name="freq-description" placeholder="e.g. I go to dialysis three times a week..."></textarea>
+            </div>
+
+          </div><!-- end card__body -->
+          <div class="usa-card__footer border-top-1px border-base-light padding-2 display-flex flex-justify-end">
+            <button type="button" class="usa-button" data-next-step>Next</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===== SECTION 2: PRIMARY DRIVER INFORMATION ===== -->
+      <section class="usa-card margin-bottom-4" aria-labelledby="section2-heading" data-step="2">
+        <div class="usa-card__container border-1px border-base-light radius-md">
+          <div class="usa-card__header bg-primary text-white padding-2">
+            <h2 id="section2-heading" class="usa-card__heading font-sans-lg text-white text-bold margin-0 text-uppercase">
+              PRIMARY DRIVER INFORMATION
+            </h2>
+          </div>
+          <div class="usa-card__body padding-3">
+
+            <!-- Name row -->
+            <div class="grid-row grid-gap">
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="driver-first-name">Primary Driver First Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="driver-first-name" name="driver-first-name" type="text" placeholder="First name" required autocomplete="off" />
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="driver-last-name">Primary Driver Last Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="driver-last-name" name="driver-last-name" type="text" placeholder="Last name" required autocomplete="off" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Driver address -->
+            <div class="grid-row grid-gap margin-top-2">
+              <div class="grid-col-12 tablet:grid-col-3">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="driver-street-number">Street Number <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="driver-street-number" name="driver-street-number" type="text" placeholder="e.g. 1" required />
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-5">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="driver-street-name">Street Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="driver-street-name" name="driver-street-name" type="text" placeholder="e.g. City Hall Square" required />
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-4">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="driver-apt">Apt # (if applicable)</label>
+                <input class="usa-input" id="driver-apt" name="driver-apt" type="text" placeholder="Apt, Suite..." />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-row grid-gap margin-top-2">
+              <div class="grid-col-12 tablet:grid-col-8">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="driver-neighborhood">Neighborhood <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <select class="usa-select" id="driver-neighborhood" name="driver-neighborhood" required>
+                  <option value="">Please Select</option>
+                  <option>Allston</option>
+                  <option>Back Bay</option>
+                  <option>Bay Village</option>
+                  <option>Beacon Hill</option>
+                  <option>Brighton</option>
+                  <option>Charlestown</option>
+                  <option>Chinatown</option>
+                  <option>Dorchester</option>
+                  <option>Downtown</option>
+                  <option>East Boston</option>
+                  <option>Fenway</option>
+                  <option>Hyde Park</option>
+                  <option>Jamaica Plain</option>
+                  <option>Mattapan</option>
+                  <option>Mid-Dorchester</option>
+                  <option>Mission Hill</option>
+                  <option>North End</option>
+                  <option>Roslindale</option>
+                  <option>Roxbury</option>
+                  <option>South Boston</option>
+                  <option>South End</option>
+                  <option>West End</option>
+                  <option>West Roxbury</option>
+                  <option>Wharf District</option>
+                </select>
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-4">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="driver-zip">Zip Code <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="driver-zip" name="driver-zip" type="text" placeholder="02108" required pattern="[0-9]{5}" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Relationship -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Relationship to Applicant? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="rel-parent" type="radio" name="relationship" value="Parent or Legal Guardian" required />
+                    <label class="usa-radio__label" for="rel-parent">Parent or Legal Guardian</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="rel-child" type="radio" name="relationship" value="Child" />
+                    <label class="usa-radio__label" for="rel-child">Child</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="rel-sibling" type="radio" name="relationship" value="Sibling" />
+                    <label class="usa-radio__label" for="rel-sibling">Sibling</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="rel-spouse" type="radio" name="relationship" value="Spouse" />
+                    <label class="usa-radio__label" for="rel-spouse">Spouse</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="rel-other" type="radio" name="relationship" value="Other" />
+                    <label class="usa-radio__label" for="rel-other">Other</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Employed -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Is Primary Driver Employed? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="driver-employed-yes" type="radio" name="driver-employed" value="Yes" required />
+                    <label class="usa-radio__label" for="driver-employed-yes">Yes</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="driver-employed-no" type="radio" name="driver-employed" value="No" />
+                    <label class="usa-radio__label" for="driver-employed-no">No</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Availability -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Availability to drive applicant? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="avail-mornings" type="checkbox" name="availability" data-required-group="availability" value="Mornings" />
+                    <label class="usa-checkbox__label" for="avail-mornings">Mornings</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="avail-afternoons" type="checkbox" name="availability" data-required-group="availability" value="Afternoons" />
+                    <label class="usa-checkbox__label" for="avail-afternoons">Afternoons</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="avail-evenings" type="checkbox" name="availability" data-required-group="availability" value="Evenings" />
+                    <label class="usa-checkbox__label" for="avail-evenings">Evenings</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="avail-weekends" type="checkbox" name="availability" data-required-group="availability" value="Weekends" />
+                    <label class="usa-checkbox__label" for="avail-weekends">Weekends</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Drive destinations -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Where does the primary driver drive the applicant? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dest-work" type="checkbox" name="drive-destinations" data-required-group="drive-destinations" value="Rides to work" />
+                    <label class="usa-checkbox__label" for="dest-work">Rides to work</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dest-shopping" type="checkbox" name="drive-destinations" data-required-group="drive-destinations" value="Shopping" />
+                    <label class="usa-checkbox__label" for="dest-shopping">Shopping</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dest-doctor" type="checkbox" name="drive-destinations" data-required-group="drive-destinations" value="Doctor" />
+                    <label class="usa-checkbox__label" for="dest-doctor">Doctor</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dest-other" type="checkbox" name="drive-destinations" data-required-group="drive-destinations" value="Other" />
+                    <label class="usa-checkbox__label" for="dest-other">Other</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Medical reason -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Is there a MEDICAL reason you cannot be dropped off/picked up at home? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="medical-reason-yes" type="radio" name="medical-reason" value="Yes" required />
+                    <label class="usa-radio__label" for="medical-reason-yes">Yes</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="medical-reason-no" type="radio" name="medical-reason" value="No" />
+                    <label class="usa-radio__label" for="medical-reason-no">No</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+          </div>
+          <div class="usa-card__footer border-top-1px border-base-light padding-2 display-flex flex-justify-between">
+            <button type="button" class="usa-button usa-button--outline" data-prev-step>Back</button>
+            <button type="button" class="usa-button" data-next-step>Next</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===== SECTION 3: REQUIRED DOCUMENTS ===== -->
+      <section class="usa-card margin-bottom-4" aria-labelledby="section3-heading" data-step="3">
+        <div class="usa-card__container border-1px border-base-light radius-md">
+          <div class="usa-card__header border-bottom-1px border-base-light padding-2">
+            <h2 id="section3-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
+              <span class="text-primary">2.</span>&nbsp; REQUIRED DOCUMENTS
+            </h2>
+          </div>
+          <div class="usa-card__body padding-3">
+
+            <div class="usa-alert usa-alert--warning usa-alert--slim margin-bottom-3" role="alert">
+              <div class="usa-alert__body">
+                <p class="usa-alert__text"><strong>REQUIRED:</strong> Upload all documents before submitting. Accepted formats: PDF, JPG, PNG.</p>
+              </div>
+            </div>
+
+            <!-- Vehicle Registration -->
+            <div class="margin-bottom-4">
+              <label class="usa-label font-sans-xs text-bold" for="vehicle-registration">Vehicle Registration <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <div class="usa-hint margin-bottom-1">Registered at applicant's address. PDF, JPG, or PNG.</div>
+              <input class="usa-file-input" id="vehicle-registration" name="vehicle-registration" type="file" accept=".pdf,.jpg,.jpeg,.png" required aria-describedby="vehicle-registration-hint" />
+            </div>
+
+            <!-- MA Driver's License -->
+            <div class="margin-bottom-2">
+              <label class="usa-label font-sans-xs text-bold" for="drivers-license-doc">MA Driver's License <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <div class="usa-hint margin-bottom-1">Showing photo and expiration date. PDF, JPG, or PNG.</div>
+              <input class="usa-file-input" id="drivers-license-doc" name="drivers-license-doc" type="file" accept=".pdf,.jpg,.jpeg,.png" required />
+            </div>
+
+          </div>
+          <div class="usa-card__footer border-top-1px border-base-light padding-2 display-flex flex-justify-between">
+            <button type="button" class="usa-button usa-button--outline" data-prev-step>Back</button>
+            <button type="button" class="usa-button" data-next-step>Next</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===== SECTION 4: VEHICLE INFORMATION ===== -->
+      <section class="usa-card margin-bottom-4" aria-labelledby="section4-heading" data-step="4">
+        <div class="usa-card__container border-1px border-base-light radius-md">
+          <div class="usa-card__header border-bottom-1px border-base-light padding-2">
+            <h2 id="section4-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
+              <span class="text-primary">3.</span>&nbsp; VEHICLE INFORMATION
+            </h2>
+          </div>
+          <div class="usa-card__body padding-3">
+
+            <div class="usa-alert usa-alert--error usa-alert--slim margin-bottom-3" role="alert">
+              <div class="usa-alert__body">
+                <p class="usa-alert__text"><strong>IMPORTANT:</strong> Vehicle must be registered and located at the applicant's address.</p>
+              </div>
+            </div>
+
+            <!-- Placard or plate -->
+            <fieldset class="usa-fieldset margin-top-2 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Do you have a MA-RMV Disabled Placard OR Disability Plate? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="placard-yes" type="radio" name="placard-type" value="MA-RMV Placard" required />
+                    <label class="usa-radio__label" for="placard-yes">MA-RMV Placard</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="placard-plate" type="radio" name="placard-type" value="Disability Plate" />
+                    <label class="usa-radio__label" for="placard-plate">Disability Plate</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="placard-no" type="radio" name="placard-type" value="No" />
+                    <label class="usa-radio__label" for="placard-no">No</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Vehicle make/model -->
+            <div class="grid-row grid-gap margin-top-3">
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="vehicle-make">Vehicle Make <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="vehicle-make" name="vehicle-make" type="text" placeholder="e.g. Toyota" required />
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="vehicle-model">Vehicle Model <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="vehicle-model" name="vehicle-model" type="text" placeholder="e.g. Camry" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- License plate -->
+            <div class="grid-row margin-top-2">
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="license-plate">License Plate Number</label>
+                <input class="usa-input" id="license-plate" name="license-plate" type="text" placeholder="ABC 1234" />
+                </div>
+              </div>
+            </div>
+
+            <!-- DL expiration + number -->
+            <div class="grid-row grid-gap margin-top-2">
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="dl-expiration">Driver's License Expiration Date <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="dl-expiration" name="dl-expiration" type="date" required />
+                </div>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="dl-number">Driver's License Number <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="dl-number" name="dl-number" type="text" placeholder="S12345678" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- Adaptive equipment -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Is this vehicle modified with adaptive equipment? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="adaptive-yes" type="radio" name="adaptive-equipment" value="Yes" required />
+                    <label class="usa-radio__label" for="adaptive-yes">Yes</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="adaptive-no" type="radio" name="adaptive-equipment" value="No" />
+                    <label class="usa-radio__label" for="adaptive-no">No</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Conditional: describe modifications -->
+            <div id="adaptive-description-wrap" class="display-none margin-top-2">
+              <label class="usa-label font-sans-xs text-bold" for="adaptive-description">Describe the modifications <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <textarea class="usa-textarea" id="adaptive-description" name="adaptive-description" rows="4"></textarea>
+            </div>
+
+          </div>
+          <div class="usa-card__footer border-top-1px border-base-light padding-2 display-flex flex-justify-between">
+            <button type="button" class="usa-button usa-button--outline" data-prev-step>Back</button>
+            <button type="button" class="usa-button" data-next-step>Next</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===== SECTION 5: PROPERTY INFORMATION ===== -->
+      <section class="usa-card margin-bottom-4" aria-labelledby="section5-heading" data-step="5">
+        <div class="usa-card__container border-1px border-base-light radius-md">
+          <div class="usa-card__header border-bottom-1px border-base-light padding-2">
+            <h2 id="section5-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
+              <span class="text-primary">4.</span>&nbsp; PROPERTY INFORMATION
+            </h2>
+          </div>
+          <div class="usa-card__body padding-3">
+
+            <!-- Own property + Public housing (2-column) -->
+            <div class="grid-row grid-gap">
+              <div class="grid-col-12 tablet:grid-col-7">
+                <fieldset class="usa-fieldset border-0 padding-0">
+                  <legend class="usa-legend font-sans-xs text-bold">Do you own the property? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+                  <div class="display-flex flex-wrap gap-1 margin-top-1">
+                    <div>
+                      <div class="usa-radio">
+                        <input class="usa-radio__input usa-radio__input--tile" id="own-yes" type="radio" name="own-property" value="I own property" required />
+                        <label class="usa-radio__label" for="own-yes">I own property</label>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="usa-radio">
+                        <input class="usa-radio__input usa-radio__input--tile" id="own-relative" type="radio" name="own-property" value="Relative owns property" />
+                        <label class="usa-radio__label" for="own-relative">Relative owns property</label>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="usa-radio">
+                        <input class="usa-radio__input usa-radio__input--tile" id="own-no" type="radio" name="own-property" value="No" />
+                        <label class="usa-radio__label" for="own-no">No</label>
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-5">
+                <fieldset class="usa-fieldset border-0 padding-0">
+                  <legend class="usa-legend font-sans-xs text-bold">Is this Public Housing? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+                  <div class="display-flex flex-wrap gap-1 margin-top-1">
+                    <div>
+                      <div class="usa-radio">
+                        <input class="usa-radio__input usa-radio__input--tile" id="public-housing-yes" type="radio" name="public-housing" value="Yes" required />
+                        <label class="usa-radio__label" for="public-housing-yes">Yes</label>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="usa-radio">
+                        <input class="usa-radio__input usa-radio__input--tile" id="public-housing-no" type="radio" name="public-housing" value="No" />
+                        <label class="usa-radio__label" for="public-housing-no">No</label>
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <!-- Off-street parking -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Is there ANY off-street parking at this address? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="usa-alert usa-alert--info usa-alert--slim margin-y-1" role="note">
+                <div class="usa-alert__body">
+                  <p class="usa-alert__text">IMPORTANT: You must report ALL existing off-street parking at this address even if you cannot use it.</p>
+                </div>
+              </div>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="offstreet-yes" type="radio" name="offstreet-parking" value="Yes" required />
+                    <label class="usa-radio__label" for="offstreet-yes">Yes</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="offstreet-no" type="radio" name="offstreet-parking" value="No" />
+                    <label class="usa-radio__label" for="offstreet-no">No</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Reside year-round + Existing signs (2-column) -->
+            <div class="grid-row grid-gap margin-top-3">
+              <div class="grid-col-12 tablet:grid-col-6">
+                <fieldset class="usa-fieldset border-0 padding-0">
+                  <legend class="usa-legend font-sans-xs text-bold">Do you reside here year-round? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+                  <div class="display-flex flex-wrap gap-1 margin-top-1">
+                    <div>
+                      <div class="usa-radio">
+                        <input class="usa-radio__input usa-radio__input--tile" id="yearround-yes" type="radio" name="year-round" value="Yes" required />
+                        <label class="usa-radio__label" for="yearround-yes">Yes</label>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="usa-radio">
+                        <input class="usa-radio__input usa-radio__input--tile" id="yearround-no" type="radio" name="year-round" value="No" />
+                        <label class="usa-radio__label" for="yearround-no">No</label>
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="grid-col-12 tablet:grid-col-6">
+                <fieldset class="usa-fieldset border-0 padding-0">
+                  <legend class="usa-legend font-sans-xs text-bold">Existing Accessible Parking signs posted? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+                  <div class="display-flex flex-wrap gap-1 margin-top-1">
+                    <div>
+                      <div class="usa-radio">
+                        <input class="usa-radio__input usa-radio__input--tile" id="signs-yes" type="radio" name="existing-signs" value="Yes" required />
+                        <label class="usa-radio__label" for="signs-yes">Yes</label>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="usa-radio">
+                        <input class="usa-radio__input usa-radio__input--tile" id="signs-no" type="radio" name="existing-signs" value="No" />
+                        <label class="usa-radio__label" for="signs-no">No</label>
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <!-- Accessible parking spaces on block -->
+            <div class="grid-row margin-top-3">
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="parking-spaces">How many Accessible Parking Spaces on your block? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="parking-spaces" name="parking-spaces" type="number" min="0" value="0" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- Parking restrictions -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Check all parking restrictions at this address: <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="restrict-noparking" type="checkbox" name="parking-restrictions" data-required-group="parking-restrictions" value="No Parking" />
+                    <label class="usa-checkbox__label" for="restrict-noparking">No Parking</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="restrict-hydrant" type="checkbox" name="parking-restrictions" data-required-group="parking-restrictions" value="Hydrant" />
+                    <label class="usa-checkbox__label" for="restrict-hydrant">Hydrant</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="restrict-busstop" type="checkbox" name="parking-restrictions" data-required-group="parking-restrictions" value="Bus Stop" />
+                    <label class="usa-checkbox__label" for="restrict-busstop">Bus Stop</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="restrict-oneway" type="checkbox" name="parking-restrictions" data-required-group="parking-restrictions" value="One-way Street" />
+                    <label class="usa-checkbox__label" for="restrict-oneway">One-way Street</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="restrict-none" type="checkbox" name="parking-restrictions" data-required-group="parking-restrictions" value="None of the Above" />
+                    <label class="usa-checkbox__label" for="restrict-none">None of the Above</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Floor -->
+            <div class="grid-row margin-top-3">
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="floor">What floor do you live on? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="floor" name="floor" type="text" placeholder="e.g. 1, Ground..." required />
+                </div>
+              </div>
+            </div>
+
+            <!-- Home entry method -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">How do you get into your home? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="entry-ramp" type="checkbox" name="home-entry" data-required-group="home-entry" value="Ramp" />
+                    <label class="usa-checkbox__label" for="entry-ramp">Ramp</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="entry-elevator" type="checkbox" name="home-entry" data-required-group="home-entry" value="Elevator or Lift" />
+                    <label class="usa-checkbox__label" for="entry-elevator">Elevator or Lift</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="entry-stairs" type="checkbox" name="home-entry" data-required-group="home-entry" value="Flight of stairs" />
+                    <label class="usa-checkbox__label" for="entry-stairs">Flight of stairs</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="entry-other" type="checkbox" name="home-entry" data-required-group="home-entry" value="Other" />
+                    <label class="usa-checkbox__label" for="entry-other">Other</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+          </div>
+          <div class="usa-card__footer border-top-1px border-base-light padding-2 display-flex flex-justify-between">
+            <button type="button" class="usa-button usa-button--outline" data-prev-step>Back</button>
+            <button type="button" class="usa-button" data-next-step>Next</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===== SECTION 6: DISABILITY INFORMATION ===== -->
+      <section class="usa-card margin-bottom-4" aria-labelledby="section6-heading" data-step="6">
+        <div class="usa-card__container border-1px border-base-light radius-md">
+          <div class="usa-card__header border-bottom-1px border-base-light padding-2">
+            <h2 id="section6-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
+              <span class="text-primary">5.</span>&nbsp; DISABILITY INFORMATION
+            </h2>
+          </div>
+          <div class="usa-card__body padding-3">
+
+            <fieldset class="usa-fieldset border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold margin-bottom-1">Medical diagnosis: check all that apply <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+
+              <div class="usa-summary-box margin-bottom-3" role="note">
+                <div class="usa-summary-box__body">
+                  <p class="usa-summary-box__text font-sans-xs">&#128274; Medical information in this section is used only to determine placard eligibility and is handled in accordance with state privacy regulations. It is not shared outside this application.</p>
+                </div>
+              </div>
+
+              <!-- Neurological & Chronic Pain -->
+              <h3 class="font-sans-3xs text-uppercase text-base-dark letter-spacing-2 margin-top-2 margin-bottom-1">Neurological &amp; Chronic Pain</h3>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-ddd" type="checkbox" name="diagnosis" value="Degenerative Disc Disease" />
+                    <label class="usa-checkbox__label" for="dx-ddd">Degenerative Disc Disease</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-neuropathy" type="checkbox" name="diagnosis" value="Neuropathy" />
+                    <label class="usa-checkbox__label" for="dx-neuropathy">Neuropathy</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-stenosis" type="checkbox" name="diagnosis" value="Spinal Stenosis" />
+                    <label class="usa-checkbox__label" for="dx-stenosis">Spinal Stenosis</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-sciatica" type="checkbox" name="diagnosis" value="Sciatica" />
+                    <label class="usa-checkbox__label" for="dx-sciatica">Sciatica</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-fibromyalgia" type="checkbox" name="diagnosis" value="Fibromyalgia" />
+                    <label class="usa-checkbox__label" for="dx-fibromyalgia">Fibromyalgia</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-ms" type="checkbox" name="diagnosis" value="MS" />
+                    <label class="usa-checkbox__label" for="dx-ms">MS</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mobility & Musculoskeletal -->
+              <h3 class="font-sans-3xs text-uppercase text-base-dark letter-spacing-2 margin-top-3 margin-bottom-1">Mobility &amp; Musculoskeletal</h3>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-arthritis" type="checkbox" name="diagnosis" value="Arthritis" />
+                    <label class="usa-checkbox__label" for="dx-arthritis">Arthritis</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-amputee" type="checkbox" name="diagnosis" value="Amputee" />
+                    <label class="usa-checkbox__label" for="dx-amputee">Amputee</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-joint-replacement" type="checkbox" name="diagnosis" value="Joint Replacement" />
+                    <label class="usa-checkbox__label" for="dx-joint-replacement">Joint Replacement</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-paraplegia" type="checkbox" name="diagnosis" value="Paraplegia" />
+                    <label class="usa-checkbox__label" for="dx-paraplegia">Paraplegia</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-quadriplegia" type="checkbox" name="diagnosis" value="Quadriplegia" />
+                    <label class="usa-checkbox__label" for="dx-quadriplegia">Quadriplegia</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-gait" type="checkbox" name="diagnosis" value="Gait &amp; Balance Disorders" />
+                    <label class="usa-checkbox__label" for="dx-gait">Gait &amp; Balance Disorders</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-cp" type="checkbox" name="diagnosis" value="Cerebral Palsy" />
+                    <label class="usa-checkbox__label" for="dx-cp">Cerebral Palsy</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Systemic & Other Conditions -->
+              <h3 class="font-sans-3xs text-uppercase text-base-dark letter-spacing-2 margin-top-3 margin-bottom-1">Systemic &amp; Other Conditions</h3>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-heart" type="checkbox" name="diagnosis" value="Heart Condition" />
+                    <label class="usa-checkbox__label" for="dx-heart">Heart Condition</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-lung" type="checkbox" name="diagnosis" value="Lung Condition" />
+                    <label class="usa-checkbox__label" for="dx-lung">Lung Condition</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-asthma" type="checkbox" name="diagnosis" value="Asthma" />
+                    <label class="usa-checkbox__label" for="dx-asthma">Asthma</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-cancer" type="checkbox" name="diagnosis" value="Cancer" />
+                    <label class="usa-checkbox__label" for="dx-cancer">Cancer</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-esrd" type="checkbox" name="diagnosis" value="End Stage Renal Disease" />
+                    <label class="usa-checkbox__label" for="dx-esrd">End Stage Renal Disease</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-stroke" type="checkbox" name="diagnosis" value="Stroke" />
+                    <label class="usa-checkbox__label" for="dx-stroke">Stroke</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-dementia" type="checkbox" name="diagnosis" value="Dementia" />
+                    <label class="usa-checkbox__label" for="dx-dementia">Dementia</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-autism" type="checkbox" name="diagnosis" value="Autism Spectrum Disorder" />
+                    <label class="usa-checkbox__label" for="dx-autism">Autism Spectrum Disorder</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-checkbox">
+                    <input class="usa-checkbox__input usa-checkbox__input--tile" id="dx-other" type="checkbox" name="diagnosis" value="Other" />
+                    <label class="usa-checkbox__label" for="dx-other">Other</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Symptoms -->
+            <div class="margin-top-3">
+              <label class="usa-label font-sans-xs text-bold" for="symptoms">Symptoms affecting your ability to walk <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+              <textarea class="usa-textarea" id="symptoms" name="symptoms" placeholder="Describe the symptoms that affect your mobility..." required rows="4"></textarea>
+            </div>
+
+            <!-- Duration -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Duration of disability <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="duration-permanent" type="radio" name="disability-duration" value="Permanently" required />
+                    <label class="usa-radio__label" for="duration-permanent">Permanently</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="duration-temporary" type="radio" name="disability-duration" value="Temporarily" />
+                    <label class="usa-radio__label" for="duration-temporary">Temporarily</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Blocks can walk -->
+            <div class="grid-row margin-top-3">
+              <div class="grid-col-12 tablet:grid-col-6">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="blocks-walk">How many city blocks can you walk without resting? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="blocks-walk" name="blocks-walk" type="number" min="0" placeholder="e.g. 1" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobility devices -->
+            <fieldset class="usa-fieldset margin-top-3 border-0 padding-0">
+              <legend class="usa-legend font-sans-xs text-bold">Are you dependent on any mobility devices? <abbr title="required" class="usa-hint usa-hint--required">*</abbr></legend>
+              <div class="display-flex flex-wrap gap-1 margin-top-1">
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="mobility-yes" type="radio" name="mobility-devices" value="Yes" required />
+                    <label class="usa-radio__label" for="mobility-yes">Yes</label>
+                  </div>
+                </div>
+                <div>
+                  <div class="usa-radio">
+                    <input class="usa-radio__input usa-radio__input--tile" id="mobility-no" type="radio" name="mobility-devices" value="No" />
+                    <label class="usa-radio__label" for="mobility-no">No</label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+          </div>
+          <div class="usa-card__footer border-top-1px border-base-light padding-2 display-flex flex-justify-between">
+            <button type="button" class="usa-button usa-button--outline" data-prev-step>Back</button>
+            <button type="button" class="usa-button" data-next-step>Next</button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ===== SECTION 7: CERTIFICATION ===== -->
+      <section class="usa-card margin-bottom-4" aria-labelledby="section7-heading" data-step="7">
+        <div class="usa-card__container border-1px border-base-light radius-md">
+          <div class="usa-card__header border-bottom-1px border-base-light padding-2">
+            <h2 id="section7-heading" class="usa-card__heading font-sans-lg text-primary-dark text-bold margin-0">
+              <span class="text-primary">6.</span>&nbsp; CERTIFICATION
+            </h2>
+          </div>
+          <div class="usa-card__body padding-3">
+
+            <div class="usa-summary-box margin-bottom-3" role="note">
+              <div class="usa-summary-box__body">
+                <p class="usa-summary-box__text">By checking the box below, I certify that the above information is true and accurate. I fully understand that the installation of Accessible Parking signs at my residence does not reserve a parking space for my personal use. It makes a space available for use by any vehicle with a valid Disabled plate or placard. I understand that abuse or violation of this agreement may result in removal of the Accessible Parking.</p>
+              </div>
+            </div>
+
+            <!-- Certification checkbox -->
+            <div class="usa-checkbox margin-bottom-3">
+              <input class="usa-checkbox__input usa-checkbox__input--tile" id="certify" name="certify" type="checkbox" value="certified" required />
+              <label class="usa-checkbox__label" for="certify">I certify that all information in this application is true and accurate, and I understand and agree to the terms above.</label>
+            </div>
+
+            <!-- Applicant name (signature) -->
+            <div class="grid-row margin-top-2">
+              <div class="grid-col-12 tablet:grid-col-8">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="applicant-name-cert">Applicant Name <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="applicant-name-cert" name="applicant-name-cert" type="text" placeholder="Type your full legal name" required autocomplete="name" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Date (auto-filled) -->
+            <div class="grid-row margin-top-2">
+              <div class="grid-col-12 tablet:grid-col-8">
+                <div class="usa-form-group">
+                <label class="usa-label font-sans-xs text-bold" for="cert-date">Date <abbr title="required" class="usa-hint usa-hint--required">*</abbr></label>
+                <input class="usa-input" id="cert-date" name="cert-date" type="text" readonly required />
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="usa-card__footer border-top-1px border-base-light padding-2 display-flex flex-justify-between">
+            <button type="button" class="usa-button usa-button--outline" data-prev-step>Back</button>
+            <button class="usa-button font-sans-sm text-bold text-uppercase" type="submit">Submit Renewal</button>
+          </div>
+        </div>
+      </section>
+
+    </form>
+  </div>
+</main>
+
+<script>
+  (function () {
+    // ── Step data ──────────────────────────────────────────────────────────
+    var STEP_LABELS = [
+      'Applicant Information',
+      'Primary Driver Information',
+      'Required Documents',
+      'Vehicle Information',
+      'Property Information',
+      'Disability Information',
+      'Certification'
+    ];
+    var TOTAL = STEP_LABELS.length;
+    var currentStep = 1;
+
+    var sections = Array.from(document.querySelectorAll('[data-step]'));
+    var segments = document.querySelectorAll('.usa-step-indicator__segment');
+    var currentStepEl = document.querySelector('.usa-step-indicator__current-step');
+    var headingTextEl = document.getElementById('step-heading-text');
+
+    // ── Render step state ──────────────────────────────────────────────────
+    function renderStep(step) {
+      // Show/hide sections
+      sections.forEach(function (sec) {
+        var s = parseInt(sec.getAttribute('data-step'), 10);
+        sec.classList.toggle('display-none', s !== step);
+      });
+
+      // Update indicator segments
+      segments.forEach(function (seg, i) {
+        var n = i + 1;
+        seg.classList.remove(
+          'usa-step-indicator__segment--complete',
+          'usa-step-indicator__segment--current'
+        );
+        seg.removeAttribute('aria-current');
+        var srSpan = seg.querySelector('.usa-sr-only');
+        if (n < step) {
+          seg.classList.add('usa-step-indicator__segment--complete');
+          if (srSpan) srSpan.textContent = 'completed';
+        } else if (n === step) {
+          seg.classList.add('usa-step-indicator__segment--current');
+          seg.setAttribute('aria-current', 'true');
+          if (srSpan) srSpan.textContent = 'current step';
+        } else {
+          if (srSpan) srSpan.textContent = 'not completed';
+        }
+      });
+
+      // Update header counter + heading text
+      currentStepEl.textContent = step;
+      headingTextEl.textContent = STEP_LABELS[step - 1];
+
+      // Scroll to top of page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── Validation ─────────────────────────────────────────────────────────
+
+    // Find the error container for a given element.
+    // For inputs/selects/textareas: the nearest .grid-col-* or .grid-row ancestor.
+    // For fieldsets (radio/checkbox groups): the fieldset itself.
+    function getErrorContainer(el) {
+      if (el.tagName === 'FIELDSET') return el;
+      return el.closest('.usa-form-group') || el.parentElement;
+    }
+
+    function setError(container, message) {
+      container.classList.add('usa-form-group--error');
+      var existing = container.querySelector('.usa-error-message[data-validation]');
+      if (!existing) {
+        var span = document.createElement('span');
+        span.className = 'usa-error-message';
+        span.setAttribute('data-validation', '1');
+        span.setAttribute('role', 'alert');
+        span.textContent = message;
+        // Insert after the legend (fieldsets) or after the label (inputs)
+        var anchor = container.querySelector('legend') || container.querySelector('.usa-label');
+        if (anchor && anchor.parentNode === container) {
+          anchor.insertAdjacentElement('afterend', span);
+        } else {
+          container.insertBefore(span, container.firstChild);
+        }
+      } else {
+        existing.textContent = message;
+      }
+      // Red border on the input/select/textarea/file
+      var field = container.querySelector('input:not([type=radio]):not([type=checkbox]), select, textarea');
+      if (field) field.classList.add('usa-input--error');
+    }
+
+    function clearError(container) {
+      container.classList.remove('usa-form-group--error');
+      var msg = container.querySelector('.usa-error-message[data-validation]');
+      if (msg) msg.remove();
+      var field = container.querySelector('.usa-input--error');
+      if (field) field.classList.remove('usa-input--error');
+    }
+
+    // Returns true if the step is valid; false + shows errors if not.
+    function validateStep(stepNum) {
+      var section = document.querySelector('[data-step="' + stepNum + '"]');
+      var valid = true;
+
+      // ── Text / date / number / email / tel inputs and selects / textareas ──
+      section.querySelectorAll('input[required], select[required], textarea[required]').forEach(function (el) {
+        if (el.type === 'radio' || el.type === 'checkbox') return; // handled below
+        var container = getErrorContainer(el);
+        var val = el.value.trim();
+        var msg = '';
+
+        if (!val) {
+          msg = 'This field is required.';
+        } else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          msg = 'Enter a valid email address.';
+        } else if (el.pattern && !new RegExp('^(?:' + el.pattern + ')$').test(val)) {
+          msg = 'Enter a valid value.';
+        } else if (el.type === 'date' && isNaN(new Date(val).getTime())) {
+          msg = 'Enter a valid date.';
+        }
+
+        if (msg) {
+          setError(container, msg);
+          valid = false;
+        } else {
+          clearError(container);
+        }
+      });
+
+      // ── Radio groups (at least one selected) ──
+      var radioNames = {};
+      section.querySelectorAll('input[type=radio][required]').forEach(function (r) {
+        radioNames[r.name] = true;
+      });
+      Object.keys(radioNames).forEach(function (name) {
+        var radios = section.querySelectorAll('input[type=radio][name="' + name + '"]');
+        var checked = Array.from(radios).some(function (r) { return r.checked; });
+        var fieldset = radios[0] ? radios[0].closest('fieldset') : null;
+        if (!fieldset) return;
+        if (!checked) {
+          setError(fieldset, 'Please select an option.');
+          valid = false;
+        } else {
+          clearError(fieldset);
+        }
+      });
+
+      // ── Checkbox groups (at least one checked, for groups with data-required-group) ──
+      var checkNames = {};
+      section.querySelectorAll('input[type=checkbox][data-required-group]').forEach(function (c) {
+        checkNames[c.getAttribute('data-required-group')] = true;
+      });
+      Object.keys(checkNames).forEach(function (group) {
+        var boxes = section.querySelectorAll('input[type=checkbox][data-required-group="' + group + '"]');
+        var checked = Array.from(boxes).some(function (c) { return c.checked; });
+        var fieldset = boxes[0] ? boxes[0].closest('fieldset') : null;
+        if (!fieldset) return;
+        if (!checked) {
+          setError(fieldset, 'Please select at least one option.');
+          valid = false;
+        } else {
+          clearError(fieldset);
+        }
+      });
+
+      // ── File inputs ──
+      section.querySelectorAll('input[type=file][required]').forEach(function (el) {
+        var container = getErrorContainer(el);
+        if (!el.files || el.files.length === 0) {
+          setError(container, 'Please upload a file.');
+          valid = false;
+        } else {
+          clearError(container);
+        }
+      });
+
+      // Scroll to first error if any
+      if (!valid) {
+        var firstError = section.querySelector('.usa-form-group--error');
+        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      return valid;
+    }
+
+    // ── Navigation ─────────────────────────────────────────────────────────
+    document.getElementById('renewal-form').addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-next-step')) {
+        if (!validateStep(currentStep)) return;
+        if (currentStep < TOTAL) {
+          currentStep++;
+          renderStep(currentStep);
+        }
+      } else if (e.target.hasAttribute('data-prev-step')) {
+        if (currentStep > 1) {
+          currentStep--;
+          renderStep(currentStep);
+        }
+      }
+    });
+
+    document.getElementById('renewal-form').addEventListener('submit', function (e) {
+      if (!validateStep(currentStep)) e.preventDefault();
+    });
+
+    // ── Init ───────────────────────────────────────────────────────────────
+    renderStep(1);
+
+    // ── Auto-fill today's date ─────────────────────────────────────────────
+    var d = new Date();
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('cert-date').value = months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+
+    // ── Age from DOB ───────────────────────────────────────────────────────
+    document.getElementById('dob').addEventListener('change', function () {
+      var dob = new Date(this.value);
+      if (isNaN(dob.getTime())) { document.getElementById('age').value = ''; return; }
+      var today = new Date();
+      var age = today.getFullYear() - dob.getFullYear();
+      var m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      document.getElementById('age').value = age >= 0 ? age : '';
+    });
+
+    // ── Show/hide frequency description ───────────────────────────────────
+    document.querySelectorAll('input[name="leave-frequency"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        var wrap = document.getElementById('freq-description-wrap');
+        var textarea = document.getElementById('freq-description');
+        if (this.value === 'Other') {
+          wrap.classList.remove('display-none');
+          textarea.required = true;
+        } else {
+          wrap.classList.add('display-none');
+          textarea.required = false;
+          textarea.value = '';
+        }
+      });
+    });
+
+    // ── Show/hide adaptive equipment description ───────────────────────────
+    document.querySelectorAll('input[name="adaptive-equipment"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        var wrap = document.getElementById('adaptive-description-wrap');
+        var textarea = document.getElementById('adaptive-description');
+        if (this.value === 'Yes') {
+          wrap.classList.remove('display-none');
+          textarea.required = true;
+        } else {
+          wrap.classList.add('display-none');
+          textarea.required = false;
+          textarea.value = '';
+        }
+      });
+    });
+  })();
+</script>
+
+  <script src="js/uswds.min.js"></script>
+</body>
+</html>

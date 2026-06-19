@@ -1,0 +1,20 @@
+{
+  "name": "accessible_form",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "sass scss/styles.scss css/styles.css --load-path=node_modules/@uswds/uswds/packages --load-path=node_modules/@uswds/uswds/dist/scss/stylesheets --load-path=node_modules",
+    "watch": "sass --watch scss/styles.scss css/styles.css --load-path=node_modules/@uswds/uswds/packages --load-path=node_modules/@uswds/uswds/dist/scss/stylesheets --load-path=node_modules"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@uswds/uswds": "^3.13.0"
+  },
+  "devDependencies": {
+    "sass": "^1.101.0"
+  }
+}

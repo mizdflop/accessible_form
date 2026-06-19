@@ -1,0 +1,28 @@
+@use "uswds-core" with (
+  // Boston.gov primary navy
+  $theme-color-primary: "blue-warm-70v",
+  $theme-color-primary-dark: "blue-warm-80v",
+  $theme-color-primary-darker: "blue-warm-80v",
+  // Boston.gov interactive blue
+  $theme-color-primary-light: "blue-30",
+  $theme-color-primary-lighter: "blue-10",
+  // Accent
+  $theme-color-accent-cool: "blue-40v",
+  $theme-color-accent-cool-dark: "blue-50v",
+  // Base
+  $theme-color-base: "gray-cool-70",
+  $theme-color-base-dark: "gray-cool-90",
+  $theme-color-base-light: "gray-cool-10",
+  $theme-color-base-lighter: "gray-cool-5",
+  // Focus
+  $theme-focus-color: "blue-40v",
+  // Fonts
+  $theme-font-type-sans: "public-sans",
+  // Body
+  $theme-body-font-family: "body",
+  $theme-h1-font-size: "2xl",
+  $theme-h2-font-size: "xl",
+  $theme-h3-font-size: "lg",
+  // Grid
+  $theme-grid-container-max-width: "desktop",
+);
