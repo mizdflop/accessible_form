@@ -1,28 +1,92 @@
+// Cap-height values derived from fonttools OS/2 table measurements.
+// Formula: sCapHeight / unitsPerEm × 500
+//   Public Sans (USWDS baseline, $system-base-cap-height: 362px):
+//     1446 / 2000 × 500 = 361.5 ≈ 362px  ← confirms the formula
+//   Lora:        700 / 1000 × 500 = 350px
+//   Montserrat:  700 / 1000 × 500 = 350px
+//
+// normalize-type-scale yields 362/350 = 1.034 — text renders ~3% larger than
+// Public Sans at the same scale step, correctly compensating for the slightly
+// lower cap-height ratio of both Boston brand typefaces.
+//
+// Montserrat is a variable font — USWDS's @font-face mixin expects static
+// per-weight files, but a token with no src key generates no @font-face at
+// all, so system-font: true is not needed to suppress it. The @font-face is
+// declared manually in _boston.scss instead.
+
 @use "uswds-core" with (
-  // Boston.gov primary navy
-  $theme-color-primary: "blue-warm-70v",
-  $theme-color-primary-dark: "blue-warm-80v",
-  $theme-color-primary-darker: "blue-warm-80v",
-  // Boston.gov interactive blue
-  $theme-color-primary-light: "blue-30",
+  // ── Boston brand typefaces ───────────────────────────────────────────────
+  $theme-typeface-tokens: (
+    "lora": (
+      display-name: "Lora",
+      cap-height: 350px,
+      stack: ("Georgia", serif),
+      src: (
+        dir: "lora",
+        roman: (
+          100: false,
+          200: false,
+          300: false,
+          400: "lora-regular-400",
+          500: false,
+          600: false,
+          700: "lora-bold-700",
+          800: false,
+          900: false,
+        ),
+        italic: (
+          100: false,
+          200: false,
+          300: false,
+          400: "lora-italic-400",
+          500: false,
+          600: false,
+          700: false,
+          800: false,
+          900: false,
+        ),
+      ),
+    ),
+    "montserrat": (
+      display-name: "Montserrat",
+      cap-height: 350px,
+      stack: ("Trebuchet MS", "Helvetica Neue", sans-serif),
+    ),
+  ),
+  $theme-font-type-serif:       "lora",
+  $theme-font-type-sans:        "montserrat",
+  $theme-font-role-heading:     "serif",
+  $theme-font-role-body:        "serif",
+  $theme-font-role-ui:          "serif",
+  $theme-body-font-family:      "serif",
+  $theme-font-path:             "../fonts",
+
+  // ── Type scale ───────────────────────────────────────────────────────────
+  $theme-h1-font-size:          "2xl",
+  $theme-h2-font-size:          "xl",
+  $theme-h3-font-size:          "lg",
+  $theme-body-font-size:        "sm",
+  $theme-small-font-size:       "xs",
+
+  // ── Line height ──────────────────────────────────────────────────────────
+  // Lora's serif geometry needs slightly more leading than Public Sans.
+  $theme-heading-line-height:   3,
+  $theme-body-line-height:      5,
+
+  // ── Boston.gov brand colors ──────────────────────────────────────────────
+  $theme-color-primary:         "blue-warm-70v",
+  $theme-color-primary-dark:    "blue-warm-80v",
+  $theme-color-primary-darker:  "blue-warm-80v",
+  $theme-color-primary-light:   "blue-30",
   $theme-color-primary-lighter: "blue-10",
-  // Accent
-  $theme-color-accent-cool: "blue-40v",
-  $theme-color-accent-cool-dark: "blue-50v",
-  // Base
-  $theme-color-base: "gray-cool-70",
-  $theme-color-base-dark: "gray-cool-90",
-  $theme-color-base-light: "gray-cool-10",
-  $theme-color-base-lighter: "gray-cool-5",
-  // Focus
-  $theme-focus-color: "blue-40v",
-  // Fonts
-  $theme-font-type-sans: "public-sans",
-  // Body
-  $theme-body-font-family: "body",
-  $theme-h1-font-size: "2xl",
-  $theme-h2-font-size: "xl",
-  $theme-h3-font-size: "lg",
-  // Grid
+  $theme-color-accent-cool:     "blue-40v",
+  $theme-color-accent-cool-dark:"blue-50v",
+  $theme-color-base:            "gray-cool-70",
+  $theme-color-base-dark:       "gray-cool-90",
+  $theme-color-base-light:      "gray-cool-10",
+  $theme-color-base-lighter:    "gray-cool-5",
+  $theme-focus-color:           "blue-40v",
+
+  // ── Grid ─────────────────────────────────────────────────────────────────
   $theme-grid-container-max-width: "desktop",
 );

@@ -1,0 +1,52 @@
+// Boston brand overrides — minimal custom CSS used only where USWDS has no
+// token hook for the required behavior. Each rule includes a note explaining
+// why it cannot be expressed through a USWDS token or utility class alone.
+
+// ── Montserrat @font-face ────────────────────────────────────────────────────
+// Montserrat v31 from Google Fonts is a variable font (single WOFF2, all
+// weights). USWDS's font-face mixin expects static per-weight files and has
+// no variable-font path. Declaring @font-face here directly is the correct
+// approach; USWDS cap-height registration in _uswds-theme.scss handles size
+// normalization independently of font loading.
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/montserrat/montserrat-variable.woff2") format("woff2");
+}
+
+// ── Headings ─────────────────────────────────────────────────────────────────
+// Boston.gov uses Montserrat for h1/h2 display headings and Lora for body/UI.
+// USWDS has no per-element heading font token; $theme-font-role-heading applies
+// globally via .usa-prose wrappers, not bare h1/h2 tags.
+
+// USWDS emits [class*=font-serif-] { font-family: Lora } (specificity 0,1,0),
+// which beats a bare h1/h2 type selector (0,0,1). Chaining the tag with the
+// attribute selector raises specificity to (0,1,1), winning without !important.
+h1[class*="font-serif-"],
+h2[class*="font-serif-"] {
+  font-family: Montserrat, "Trebuchet MS", "Helvetica Neue", sans-serif;
+}
+
+// ── Boston brand label styling ───────────────────────────────────────────────
+// Boston.gov labels are Montserrat uppercase with letter-spacing.
+// USWDS has no per-component typography token for .usa-label — this cannot
+// be expressed through $theme-* tokens or utility classes without adding
+// text-uppercase and letter-spacing-2 to every <label> element in the HTML,
+// which scatters a styling concern across 40+ elements and breaks silently
+// when new fields are added.
+
+.usa-label {
+  letter-spacing: 0.08em;
+}
+
+// ── Boston brand legend styling ──────────────────────────────────────────────
+// Fieldset legends function as group labels and should match label styling.
+// Same rationale as above — no USWDS token controls legend text-transform.
+
+.usa-legend {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
